@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sitio web de maquetación con DIVS - PREFECO Paraíso Tabasco">
+    <meta name="author" content="Nombre del alumno">
+    <meta name="keywords" content="PREFECO, maquetación, divs, páginas web, Paraíso, Tabasco">
+    <meta name="theme-color" content="#007bff">
+    <title>Maquetación con divs</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Íconos Flaticon -->
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-bold-straight/css/uicons-bold-straight.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+
+    <!-- Vinculación del archivo de estilos externos (Actividad 1) -->
+    <style>/* --- 1. VARIABLES --- */
+:root {
+    --color-primario: #007bff; /* Color principal (azul) */
+    --color-oscuro: #1a1a1a; /* Color oscuro para textos fuertes */
+    --color-texto: #444; /* Color general del texto */
+    --blanco: #ffffff; /* Color blanco */
+    --sombra: 0 10px 30px rgba(0,0,0,0.1); /* Sombra suave */
+    --transicion: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); /* Animación suave */
+}
+
+/* Reset básico para quitar márgenes por defecto */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Evita que el padding rompa tamaños */
+}
+
+/* Configuración general del body */
+body {
+    font-family: 'Poppins', sans-serif; /* Fuente */
+    background-color: #fdfdfd; /* Fondo claro */
+    color: var(--color-texto); /* Color del texto */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Para que el footer quede abajo */
+}
+
+/* Contenedor centrado */
+.container {
+    width: 90%;
+    max-width: 1200px; /* Ancho máximo */
+    margin: 0 auto; /* Centrar */
+}
+
+/* --- 2. HEADER Y LOGO --- */
+header {
+    background: var(--blanco); /* Fondo blanco */
+    padding: 15px 0;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05); /* Sombra ligera */
+    position: sticky; /* Se queda fijo arriba */
+    top: 0;
+    z-index: 1000; /* Siempre encima */
+}
+
+/* Alinea logo y menú */
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* CONFIGURACIÓN DEL LOGO */
+.logo img {
+    height: 55px; /* Tamaño del logo */
+    width: auto;
+    display: block;
+}
+
+/* --- 3. NAVEGACIÓN Y MENÚ --- */
+.nav-menu {
+    display: flex; /* Menú en fila */
+    list-style: none; /* Quita viñetas */
+    align-items: center;
+}
+
+/* Separación entre opciones */
+.nav-menu > li {
+    margin-left: 25px;
+    position: relative; /* Necesario para submenú */
+}
+
+/* Estilo de enlaces */
+.nav-menu a {
+    text-decoration: none;
+    color: var(--color-oscuro);
+    font-weight: 500;
+    padding: 10px 0;
+    transition: var(--transicion);
+    display: block;
+
+    /* Permite alinear iconos con texto */
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px; 
+    text-decoration: none; 
+    color: inherit;
+}
+
+/* Línea animada debajo del menú */
+.nav-menu > li > a::after {
+    content: '';
+    position: absolute;
+    width: 0; /* Empieza invisible */
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--color-primario);
+    transition: var(--transicion);
+}
+
+/* Cuando pasas el mouse aparece la línea */
+.nav-menu > li:hover > a::after {
+    width: 100%;
+}
+
+/* Cambio de color al pasar el mouse */
+.nav-menu a:hover {
+    color: var(--color-primario);
+}
+
+/* --- 4. SUBMENÚ DESPLEGABLE --- */
+.dropdown-content {
+    position: absolute;
+    top: 120%; /* Debajo del menú */
+    left: -20px;
+    background: var(--blanco);
+    min-width: 220px;
+    padding: 15px 0;
+    list-style: none;
+    border-radius: 12px; /* Bordes redondeados */
+    box-shadow: var(--sombra);
+
+    /* Oculto por defecto */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px); /* Baja un poco */
+    transition: var(--transicion);
+}
+
+/* Mostrar el submenú al pasar el mouse */
+.dropdown:hover .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Estilo de opciones del submenú */
+.dropdown-content li a {
+    padding: 12px 25px;
+    font-size: 0.9rem;
+    color: var(--color-texto);
+    font-weight: 400;
+}
+
+/* Hover en submenú */
+.dropdown-content li a:hover {
+    background-color: #f8faff;
+    color: var(--color-primario);
+    padding-left: 30px; /* Se mueve a la derecha */
+}
+
+/* Botón Login resaltado */
+.btn-login {
+    background-color: var(--color-primario);
+    color: var(--blanco) !important;
+    padding: 10px 25px !important;
+    border-radius: 50px; /* Forma redonda */
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* Efecto hover del botón */
+.btn-login:hover {
+    transform: translateY(-2px); /* Se levanta */
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+}
+
+/* --- 5. RESPONSIVE --- */
+@media (max-width: 850px) {
+
+    /* Header en columna */
+    header .container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* Menú se adapta */
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-menu li {
+        margin: 5px 15px;
+    }
+
+    /* Submenú en móvil */
+    .dropdown-content {
+        position: static; /* Ya no flotante */
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none; /* Oculto */
+        background: #f1f1f1;
+    }
+
+    /* Mostrar al hacer hover */
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+}
+
+/* --- 6. FOOTER 3 COLUMNAS --- */
+footer {
+    background: #111;
+    color: #fff;
+    padding: 60px 0 30px;
+    margin-top: auto; /* Empuja el footer abajo */
+}
+
+/* Grid para dividir en columnas */
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive */
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+/* Títulos del footer */
+.footer-col h4 {
+    color: var(--color-primario);
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Texto del footer */
+.footer-col p, .footer-col li {
+    color: #999;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+/* Quita viñetas */
+.footer-col ul { 
+    list-style: none; 
+}
+
+/* Enlaces del footer */
+.footer-col a {
+    color: #999;
+    text-decoration: none;
+    transition: var(--transicion);
+}
+
+/* Hover enlaces */
+.footer-col a:hover {
+    color: var(--blanco);
+}
+
+/* Parte inferior del footer */
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #222;
+    padding-top: 25px;
+    color: #555;
+    font-size: 0.85rem;
+}
+
+/* ============================================================
+   ESTILOS DE SECCIONES (Actividad 4 — pegados al final del CSS)
+   Copiados de seccion.html
+============================================================ */
+
+.seccion-info {
+    padding: 40px 0;
+}
+
+.titulo-seccion {
+    margin-bottom: 25px;
+    color: var(--color-oscuro);
+    border-left: 5px solid var(--color-primario);
+    padding-left: 15px;
+}
+
+/* Contenedores Flexbox */
+.contenedor-dos, .contenedor-tres {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* Para que sea responsivo */
+    margin-bottom: 50px;
+}
+
+/* Estilo base de los cuadros */
+.cuadro {
+    background: var(--blanco);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.cuadro:hover {
+    transform: translateY(-5px);
+}
+
+/* Tamaños específicos */
+.cuadro-grande {
+    flex: 1 1 calc(50% - 20px); /* 2 cuadros por fila */
+    min-width: 300px;
+}
+
+.cuadro-pequeno {
+    flex: 1 1 calc(33.33% - 20px); /* 3 cuadros por fila */
+    min-width: 250px;
+    border-top: 3px solid var(--color-primario);
+    align-items: center;
+}
+
+.imagen-placeholder {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.imagen-placeholder img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.leer-mas {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--color-primario);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Contenedor universal para fotos y videos (Actividad 5) */
+.media-container {
+    width: 100%;
+    height: 180px;
+    background-color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+/* Ajuste para que se vea TODO (Imagen) — object-fit: contain */
+.media-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Ajuste para que se vea TODO (Video) — object-fit: contain */
+.media-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    outline: none;
+}
+</style>
+</head>
+<body>
+
+    <!-- ===== HEADER (no modificar según instrucciones) ===== -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <!-- Logotipo: inserta tu imagen aquí (Actividad 5) -->
+                <a href="index.html">
+                    <img src="img/curry.jpg" alt="Logo de la página">
+                </a>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html"><i class="fi fi-sr-home"></i> Inicio</a></li>
+
+                    <li class="dropdown">
+                        <a href="#"><i class="fi fi-sr-customer-care"></i> Servicios ▾</a>
+                        <ul class="dropdown-content">
+                            <li><a href="#"><i class="fi fi-sr-pen-nib"></i> Diseño Digital</a></li>
+                            <li><a href="#"><i class="fi fi-sr-globe"></i> Páginas Web</a></li>
+                            <li><a href="#"><i class="fi fi-sr-network"></i> Mantenimiento y redes de cómputo</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="#"><i class="fi fi-sr-blueprint"></i> Proyectos</a></li>
+                    <li><a href="#"><i class="fi fi-sr-envelope"></i> Contacto</a></li>
+                    <li><a href="login.html" class="btn-login"><i class="fi fi-sr-lock"></i> Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="container" style="padding: 100px 0;">
+        <h1 style="font-size: 3rem; margin-bottom: 20px;">Maquetación con divs</h1>
+        <p style="font-size: 1.2rem; max-width: 600px;">Esta plantilla es responsiva, tiene un menú con animaciones suaves y un pie de página profesional dividido en 3 secciones.</p>
+
+        <!-- ============================================================
+             SECCIÓN DE NOTICIAS Y EVENTOS
+             (Código de seccion.html pegado aquí — Actividad 3)
+        ============================================================ -->
+        <section class="seccion-info">
+
+            <!-- FILA DE 2 CUADROS (Noticias Destacadas) -->
+            <h2 class="titulo-seccion">Noticias Recientes</h2>
+            <div class="contenedor-dos">
+
+                <div class="cuadro cuadro-grande">
+                    <div class="imagen-placeholder">
+                        <img src="img/FIRMA.jpg" alt="Firma de Calificaciones">
+                    </div>
+                    <h3>Firma de Calificaciones</h3>
+                    <p>Estimado Padre de Familia, asiste a la firma de calificaciones para el semestre en curso. Puedes consultarlas en el portal del alumno.</p>
+                    <a href="#" class="leer-mas">Leer más</a>
+                </div>
+
+                <div class="cuadro cuadro-grande">
+                    <div class="imagen-placeholder">
+                        <img src="img/FIFA.jpg" alt="Mundialito 2026">
+                    </div>
+                    <h3>Mundialito 2026</h3>
+                    <p>Se acerca el evento más esperado del año. No te pierdas las últimas novedades.</p>
+                    <a href="#" class="leer-mas">Leer más</a>
+                </div>
+
+            </div>
+
+            <!-- FILA DE 3 CUADROS (Eventos o Info Rápida) -->
+            <h2 class="titulo-seccion">Próximos Eventos</h2>
+            <div class="contenedor-tres">
+
+                <!-- Cuadro con Imagen (Actividad 5) -->
+                <div class="cuadro cuadro-pequeno">
+                    <div class="media-container">
+                        <img src="img/TALLER.avif" alt="Taller de Diseño">
+                    </div>
+                    <h4>Taller de Diseño</h4>
+                    <p>15 de Mayo - 10:00 AM</p>
+                </div>
+
+                <!-- Cuadro con Video local .mp4 (Actividad 5) -->
+                <div class="cuadro cuadro-pequeno">
+                    <div class="media-container">
+                        <video controls>
+                            <source src="video/HELLCAT.mp4" type="video/mp4">
+                            Tu navegador no soporta videos.
+                        </video>
+                    </div>
+                    <h4>Webinar Online</h4>
+                    <p>20 de Mayo - 04:00 PM</p>
+                </div>
+
+                <!-- Cuadro con Imagen (Actividad 5) -->
+                <div class="cuadro cuadro-pequeno">
+                    <div class="media-container">
+                        <img src="img/REUNION.jfif" alt="Reunión Mensual">
+                    </div>
+                    <h4>Reunión Mensual</h4>
+                    <p>30 de Mayo - 09:00 AM</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER (no modificar según instrucciones) ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <p>📍 Av. de los Emprendedores 404</p>
+                    <p>📞 +52 993 123 4567</p>
+                    <p>✉️ hola@tupagina.com</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Ubicación</h4>
+                    <p>Villahermosa, Tabasco</p>
+                    <p>México, CP 86000</p>
+                    <a href="#">Ver en Google Maps</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Aviso de Privacidad</a></li>
+                        <li><a href="#">Soporte al Cliente</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Nombre del alumno. Grado y grupo. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
